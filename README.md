@@ -20,7 +20,7 @@ Results with screenshots: [`dhcp-relay-results.pdf`](dhcp-relay-results.pdf)
 
 ## DNS master/slave
 
-My own zone, `savage.local` (network 10.0.2.0/24), with forward resolution (name → IP) and reverse resolution (IP → name).
+Two domains: the main zone `savage.local` (network 10.0.2.0/24), with forward resolution (name → IP) and reverse resolution (IP → name).
 
 | Machine | Role | IP |
 |---|---|---|
@@ -32,6 +32,7 @@ My own zone, `savage.local` (network 10.0.2.0/24), with forward resolution (name
 - **Zone transfer:** the slave doesn't have any zone file written by hand. It downloads the zone from the master. The SOA serial (date format, `2026101801`) tells the slave when to copy it again.
 - **Security:** `allow-transfer` limits zone transfers to the slave only, so nobody else can download the full list of machines.
 - **Redundancy:** the same queries give the same answers on the master and the slave, so if the master goes down, the slave keeps resolving.
+- **Second domain:** a second zone, `walker.local` (network 10.0.3.0), also resolved by both the master and the slave.
 - Done with **BIND9** on Ubuntu Server and with the **DNS role** on Windows Server.
 
 Report with screenshots: [`dns-master-slave-report.pdf`](dns-master-slave-report.pdf) (in Catalan)
